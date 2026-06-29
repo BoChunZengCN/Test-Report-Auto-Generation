@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><title>审核 TR-2026-0148</title>
+<style>
+body{font:14px/1.5 system-ui;margin:0;display:flex;height:100vh}
+.col{flex:1;overflow:auto;padding:16px}
+.col+.col{border-left:1px solid #ddd}
+table{border-collapse:collapse;width:100%}td{border:1px solid #eee;padding:6px 8px}
+tr.fld{cursor:pointer}tr.fld:hover{background:#f5f7ff}tr.warn td{background:#fff7e6}
+.note{color:#b26a00;font-size:12px}
+.src{padding:8px;border-radius:6px;margin:4px 0;background:#fafafa}
+.src.on{background:#fff3bf;outline:2px solid #ffd43b}
+.loc{color:#888;font-size:11px;margin-right:8px}
+h3{margin:4px 0}
+</style>
+<div class=col><h3>① 字段(点击查看来源)</h3>
+报告 TR-2026-0148 · 前保险杠支架
+<table><tr><th>项目</th><th>数值</th><th>单位</th><th>说明</th></tr>
+<tr class="fld" onclick="hl(0)"><td>抗拉强度</td><td>245.6</td><td>MPa</td><td class="note"></td></tr><tr class="fld warn" onclick="hl(1)"><td>屈服强度 ⚠</td><td>185.0</td><td>MPa</td><td class="note">已换算 18500.0N/cm2-&gt;185.0MPa</td></tr><tr class="fld" onclick="hl(2)"><td>断后伸长率</td><td>12.3</td><td>%</td><td class="note"></td></tr></table></div>
+<div class=col><h3>② 原文来源</h3><div id="s0" class="src"><span class="loc">p1 bbox(0, 120, 500, 138)</span> 抗拉强度 | 245.6 | MPa | 220 | - | 室温23C</div><div id="s1" class="src"><span class="loc">p1 bbox(0, 140, 500, 158)</span> 屈服强度 | 18500 | N/cm2 | 160 | - | 室温23C</div><div id="s2" class="src"><span class="loc">p1 bbox(0, 160, 500, 178)</span> 断后伸长率 | 12.3 | % | 8 | - | 室温23C</div></div>
+<script>
+function hl(i){document.querySelectorAll('.src').forEach(e=>e.classList.remove('on'));
+var t=document.getElementById('s'+i);t.classList.add('on');t.scrollIntoView({block:'center'});}
+</script>

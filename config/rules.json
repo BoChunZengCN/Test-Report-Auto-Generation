@@ -1,0 +1,4 @@
+[
+  {"rule_id":"R-rm","lab":"通用","field":"抗拉强度","match_pattern":"抗拉强度","confirmed_by":"seed","confirmed_at":"2026-06-28T00:00:00"},
+  {"rule_id":"R-ys","lab":"通用","field":"屈服强度","match_pattern":"屈服强度","confirmed_by":"seed","confirmed_at":"2026-06-28T00:00:00"}
+]

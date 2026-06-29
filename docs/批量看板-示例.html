@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8>
+<style>
+body{font:14px/1.5 system-ui;color:#1a1a2e;margin:0}.wrap{max-width:980px;margin:0 auto;padding:16px}
+.cards{display:flex;gap:12px;margin:12px 0 18px}.card{flex:1;border:1px solid #e6e6ef;border-radius:10px;padding:14px}
+.card .v{font-size:26px;font-weight:700}.card .k{color:#888;font-size:12px}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:left;font-size:13px}
+th{color:#888;font-size:12px}.badge{padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
+.rev{color:#f0a020}.ok{color:#2eb872}.err{color:#e63946;font-size:12px}
+</style>
+<div class=wrap><h3>批量处理看板</h3>
+<div class=cards><div class="card"><div class="v" style="color:#1a1a2e">4</div><div class="k">任务总数</div></div><div class="card"><div class="v" style="color:#2eb872">0</div><div class="k">可导出</div></div><div class="card"><div class="v" style="color:#f0a020">3</div><div class="k">待审核</div></div><div class="card"><div class="v" style="color:#e63946">1</div><div class="k">异常</div></div></div>
+<table><tr><th>任务</th><th>文件</th><th>状态</th><th>字段</th><th>审核</th><th>耗时</th><th>异常</th></tr><tr><td>T001</td><td>report_BAD.pdf</td><td><span class="badge" style="background:#e639461a;color:#e63946">异常</span></td><td>0</td><td></td><td>0.29s</td><td class="err">Unable to get page count. Syntax Error: Couldn't find trailer dictionary Syntax Error: Couldn't find</td></tr><tr><td>T002</td><td>report_TR-2026-0148.pdf</td><td><span class="badge" style="background:#f0a0201a;color:#f0a020">待审核</span></td><td>3</td><td><span class="rev">1 待审</span></td><td>0.26s</td><td class="err"></td></tr><tr><td>T003</td><td>report_TR-2026-0149.pdf</td><td><span class="badge" style="background:#f0a0201a;color:#f0a020">待审核</span></td><td>3</td><td><span class="rev">1 待审</span></td><td>0.15s</td><td class="err"></td></tr><tr><td>T004</td><td>report_TR-2026-0150.pdf</td><td><span class="badge" style="background:#f0a0201a;color:#f0a020">待审核</span></td><td>3</td><td><span class="rev">1 待审</span></td><td>0.14s</td><td class="err"></td></tr></table>
+</div>

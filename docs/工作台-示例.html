@@ -1,0 +1,67 @@
+<!doctype html><meta charset=utf-8>
+<style>
+:root{--fg:#1a1a2e;--mut:#888;--line:#e6e6ef;--bg:#fff;--accent:#4361ee;
+--done:#2eb872;--warn:#f0a020;--pend:#c4c4d4;--warnbg:#fff8eb;--hl:#fff3bf}
+*{box-sizing:border-box}body{font:14px/1.5 system-ui;color:var(--fg);margin:0;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding:20px}
+h2{margin:0 0 4px}.sub{color:var(--mut);margin-bottom:18px}
+/* 进度条 */
+.flow{display:flex;align-items:center;margin:18px 0 8px}
+.step{text-align:center;flex:0 0 auto;width:64px}
+.dot{width:34px;height:34px;border-radius:50%;margin:0 auto;display:flex;
+align-items:center;justify-content:center;font-weight:700;color:#fff;background:var(--pend)}
+.lbl{font-size:12px;margin-top:6px;color:var(--mut)}
+.step.done .dot{background:var(--done)}.step.done .lbl{color:var(--fg)}
+.step.active .dot{background:var(--accent);box-shadow:0 0 0 4px rgba(67,97,238,.2)}
+.step.active .lbl{color:var(--accent);font-weight:600}
+.step.error .dot{background:#e63946}
+.bar{flex:1;height:3px;background:var(--line);margin:0 -6px;margin-bottom:24px}
+/* 指标 */
+.cards{display:flex;gap:12px;margin:16px 0}
+.card{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .v{font-size:24px;font-weight:700}.card .k{color:var(--mut);font-size:12px}
+.card.warn .v{color:var(--warn)}.card.ok .v{color:var(--done)}
+/* 主体 */
+.main{display:flex;gap:16px}.pane{flex:1;border:1px solid var(--line);border-radius:10px;padding:14px}
+table{border-collapse:collapse;width:100%}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--mut)}.num{font-variant-numeric:tabular-nums;font-weight:600}
+tr.fld{cursor:pointer}tr.fld:hover td{background:#f5f7ff}tr.warn td{background:var(--warnbg)}
+.badge{font-size:12px}.src{padding:9px;border-radius:8px;margin:6px 0;background:#fafafa;font-size:13px}
+.src.on{background:var(--hl);outline:2px solid #ffd43b}.loc{color:var(--mut);font-size:11px;margin-bottom:3px}
+.note{color:var(--warn);font-size:12px;margin-top:4px}
+.foot{margin-top:16px;display:flex;align-items:center;gap:12px}
+button{background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:14px;cursor:pointer}
+button:disabled{background:var(--pend);cursor:not-allowed}.hint{color:var(--mut)}
+</style>
+<div class=wrap>
+<h2>试验报告审核工作台</h2>
+<div class=sub>TR-2026-0148 · 前保险杠支架 · 目标 OEM: Volkswagen AG</div>
+<div class=flow><div class="step done"><div class="dot">1</div><div class="lbl">解析</div></div><div class="bar"></div><div class="step done"><div class="dot">2</div><div class="lbl">定位</div></div><div class="bar"></div><div class="step done"><div class="dot">3</div><div class="lbl">抽取</div></div><div class="bar"></div><div class="step done"><div class="dot">4</div><div class="lbl">标准化</div></div><div class="bar"></div><div class="step pending"><div class="dot">5</div><div class="lbl">映射</div></div><div class="bar"></div><div class="step pending"><div class="dot">6</div><div class="lbl">生成</div></div><div class="bar"></div><div class="step active"><div class="dot">7</div><div class="lbl">审核</div></div></div>
+<div class=cards>
+<div class=card><div class="v">3</div><div class=k>提取字段</div></div>
+<div class="card warn"><div class="v" id=revn>1</div><div class=k>待人工确认</div></div>
+<div class=card><div class="v">1</div><div class=k>经单位换算</div></div>
+<div class="card ok"><div class="v">100%</div><div class=k>字段含溯源</div></div>
+</div>
+<div class=main>
+<div class=pane><h3 style="margin-top:0">① 字段审核(点击查看来源)</h3>
+<table><tr><th>项目</th><th>数值</th><th>单位</th><th>状态</th><th>确认</th></tr><tr class="fld" onclick="hl(0)"><td>抗拉强度</td><td class="num">245.6</td><td>MPa</td><td class="badge">✓ OK</td><td><input type="checkbox" checked onclick="event.stopPropagation();confirmField(0,this.checked)"></td></tr><tr class="fld warn" onclick="hl(1)"><td>屈服强度</td><td class="num">185.0</td><td>MPa</td><td class="badge">⚠ 待审</td><td><input type="checkbox"  onclick="event.stopPropagation();confirmField(1,this.checked)"></td></tr><tr class="fld" onclick="hl(2)"><td>断后伸长率</td><td class="num">12.3</td><td>%</td><td class="badge">✓ OK</td><td><input type="checkbox" checked onclick="event.stopPropagation();confirmField(2,this.checked)"></td></tr></table></div>
+<div class=pane><h3 style="margin-top:0">② 原文来源(溯源)</h3><div id="s0" class="src"><div class="loc">p1 · bbox(0, 120, 500, 138)</div>抗拉强度 | 245.6 | MPa | 220 | - | 室温23C</div><div id="s1" class="src"><div class="loc">p1 · bbox(0, 140, 500, 158)</div>屈服强度 | 18500 | N/cm2 | 160 | - | 室温23C<div class=note>已换算 18500.0N/cm2-&gt;185.0MPa</div></div><div id="s2" class="src"><div class="loc">p1 · bbox(0, 160, 500, 178)</div>断后伸长率 | 12.3 | % | 8 | - | 室温23C</div></div>
+</div>
+<div class=foot>
+<button id=exp disabled onclick="alert('已通过审核,生成 OEM 报告')">生成 OEM 报告</button>
+<span class=hint id=hint>存在待确认项,导出已锁定</span>
+</div></div>
+<script>
+let pending=1;
+function hl(i){document.querySelectorAll('.src').forEach(e=>e.classList.remove('on'));
+var t=document.getElementById('s'+i);if(t){t.classList.add('on');t.scrollIntoView({block:'center'});}}
+function confirmField(i,ok){var row=document.querySelectorAll('tr.fld')[i];
+if(ok&&row.classList.contains('warn')){row.classList.remove('warn');
+row.querySelector('.badge').textContent='✓ OK';pending--;}
+else if(!ok&&!row.classList.contains('warn')){}
+document.getElementById('revn').textContent=pending;
+var done=pending<=0;document.getElementById('exp').disabled=!done;
+document.getElementById('hint').textContent=done?'全部已确认,可导出':'存在待确认项,导出已锁定';
+}
+</script>

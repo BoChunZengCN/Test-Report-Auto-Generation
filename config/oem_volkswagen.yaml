@@ -1,0 +1,11 @@
+# 大众(Volkswagen)报告映射规则示例
+display_name: "Volkswagen AG"
+template_file: "templates/vw_report.docx"   # docxtpl 模板;不存在则退化生成
+decimals: 2                                  # 强制小数位
+# 内部标准名 -> OEM 习惯术语
+item_name_map:
+  抗拉强度: "Tensile Strength (Rm)"
+  屈服强度: "Yield Strength (Rp0.2)"
+  断后伸长率: "Elongation (A)"
+  盐雾试验: "Salt Spray Test (NSS)"
+required_fields: [report_no, part_no, test_date, test_lab]
